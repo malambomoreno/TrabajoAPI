@@ -1,0 +1,468 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --clr-black: #1c1c1c;
+    --clr-gray: #ececec;
+    --clr-white: #f7f7f7;
+    
+    --type-normal: #A8A878;
+    --type-fire: #F08030;
+    --type-water: #6890F0;
+    --type-grass: #78C850;
+    --type-electric: #F8D030;
+    --type-ice: #98D8D8;
+    --type-fighting: #C03028;
+    --type-poison: #A040A0;
+    --type-ground: #E0C068;
+    --type-flying: #A890F0;
+    --type-psychic: #F85888;
+    --type-bug: #A8B820;
+    --type-rock: #B8A038;
+    --type-ghost: #705898;
+    --type-dark: #705848;
+    --type-dragon: #7038F8;
+    --type-steel: #B8B8D0;
+    --type-fairy: #F0B6BC;
+    
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.15);
+    --card-shadow-hover: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--clr-black);
+    font-family: 'Rubik', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    padding: 20px;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(120, 200, 80, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(248, 208, 48, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(104, 144, 240, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+ul {
+    list-style-type: none;
+}
+
+button {
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    margin: -20px -20px 20px -20px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.nav img {
+    height: 50px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.buscador {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.buscador input {
+    padding: 15px 25px;
+    font-size: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 70%;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.buscador input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.buscador button {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.buscador button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(245, 87, 108, 0.6);
+}
+
+#listaPokemon {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.pokemon {
+    background: linear-gradient(145deg, #ffffff 0%, #f0f0f5 100%);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.pokemon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, var(--type-normal) 0%, transparent 100%);
+    opacity: 0.15;
+    transition: opacity 0.3s ease;
+}
+
+.pokemon:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.2),
+        0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pokemon:hover::before {
+    opacity: 0.25;
+}
+
+.pokemon-id-back {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 35px;
+    font-weight: 800;
+    color: rgba(0, 0, 0, 0.08);
+    z-index: 0;
+}
+
+.pokemon-imagen {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.pokemon-imagen img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+    transition: all 0.4s ease;
+    animation: idle 3s ease-in-out infinite;
+}
+
+@keyframes idle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(-2deg); }
+    75% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.pokemon:hover .pokemon-imagen img {
+    transform: scale(1.15) translateY(-5px);
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.3));
+    animation: none;
+}
+
+.pokemon-info {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.nombre-contenedor {
+    margin-bottom: 15px;
+}
+
+.pokemon-id {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.pokemon-nombre {
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: #1a1a2e;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.pokemon-tipos {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tipo {
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.tipo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.pokemon-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat {
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat::before {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.normal { background: linear-gradient(135deg, #A8A878 0%, #8B8B5A 100%); }
+.fire { background: linear-gradient(135deg, #F08030 0%, #D06020 100%); }
+.water { background: linear-gradient(135deg, #6890F0 0%, #4870D0 100%); }
+.grass { background: linear-gradient(135deg, #78C850 0%, #58A830 100%); }
+.electric { background: linear-gradient(135deg, #F8D030 0%, #D8B020 100%); }
+.ice { background: linear-gradient(135deg, #98D8D8 0%, #78B8B8 100%); }
+.fighting { background: linear-gradient(135deg, #C03028 0%, #901018 100%); }
+.poison { background: linear-gradient(135deg, #A040A0 0%, #802080 100%); }
+.ground { background: linear-gradient(135deg, #E0C068 0%, #C0A048 100%); }
+.flying { background: linear-gradient(135deg, #A890F0 0%, #8870D0 100%); }
+.psychic { background: linear-gradient(135deg, #F85888 0%, #D83868 100%); }
+.bug { background: linear-gradient(135deg, #A8B820 0%, #889800 100%); }
+.rock { background: linear-gradient(135deg, #B8A038 0%, #988018 100%); }
+.ghost { background: linear-gradient(135deg, #705898 0%, #503878 100%); }
+.dark { background: linear-gradient(135deg, #705848 0%, #503828 100%); }
+.dragon { background: linear-gradient(135deg, #7038F8 0%, #5018D8 100%); }
+.steel { background: linear-gradient(135deg, #B8B8D0 0%, #9898B0 100%); }
+.fairy { background: linear-gradient(135deg, #F0B6BC 0%, #D0969C 100%); }
+
+.pokemon.normal { border: 2px solid var(--type-normal); }
+.pokemon.fire { border: 2px solid var(--type-fire); }
+.pokemon.water { border: 2px solid var(--type-water); }
+.pokemon.grass { border: 2px solid var(--type-grass); }
+.pokemon.electric { border: 2px solid var(--type-electric); }
+.pokemon.ice { border: 2px solid var(--type-ice); }
+.pokemon.fighting { border: 2px solid var(--type-fighting); }
+.pokemon.poison { border: 2px solid var(--type-poison); }
+.pokemon.ground { border: 2px solid var(--type-ground); }
+.pokemon.flying { border: 2px solid var(--type-flying); }
+.pokemon.psychic { border: 2px solid var(--type-psychic); }
+.pokemon.bug { border: 2px solid var(--type-bug); }
+.pokemon.rock { border: 2px solid var(--type-rock); }
+.pokemon.ghost { border: 2px solid var(--type-ghost); }
+.pokemon.dark { border: 2px solid var(--type-dark); }
+.pokemon.dragon { border: 2px solid var(--type-dragon); }
+.pokemon.steel { border: 2px solid var(--type-steel); }
+.pokemon.fairy { border: 2px solid var(--type-fairy); }
+
+.pokemon.normal::before { background: linear-gradient(135deg, var(--type-normal) 0%, var(--type-fire) 100%); }
+.pokemon.fire::before { background: linear-gradient(135deg, var(--type-fire) 0%, var(--type-fighting) 100%); }
+.pokemon.water::before { background: linear-gradient(135deg, var(--type-water) 0%, var(--type-ice) 100%); }
+.pokemon.grass::before { background: linear-gradient(135deg, var(--type-grass) 0%, var(--type-water) 100%); }
+.pokemon.electric::before { background: linear-gradient(135deg, var(--type-electric) 0%, var(--type-normal) 100%); }
+.pokemon.ice::before { background: linear-gradient(135deg, var(--type-ice) 0%, var(--type-water) 100%); }
+.pokemon.fighting::before { background: linear-gradient(135deg, var(--type-fighting) 0%, var(--type-dark) 100%); }
+.pokemon.poison::before { background: linear-gradient(135deg, var(--type-poison) 0%, var(--type-ghost) 100%); }
+.pokemon.ground::before { background: linear-gradient(135deg, var(--type-ground) 0%, var(--type-rock) 100%); }
+.pokemon.flying::before { background: linear-gradient(135deg, var(--type-flying) 0%, var(--type-psychic) 100%); }
+.pokemon.psychic::before { background: linear-gradient(135deg, var(--type-psychic) 0%, var(--type-fairy) 100%); }
+.pokemon.bug::before { background: linear-gradient(135deg, var(--type-bug) 0%, var(--type-grass) 100%); }
+.pokemon.rock::before { background: linear-gradient(135deg, var(--type-rock) 0%, var(--type-ground) 100%); }
+.pokemon.ghost::before { background: linear-gradient(135deg, var(--type-ghost) 0%, var(--type-dark) 100%); }
+.pokemon.dark::before { background: linear-gradient(135deg, var(--type-dark) 0%, var(--type-ghost) 100%); }
+.pokemon.dragon::before { background: linear-gradient(135deg, var(--type-dragon) 0%, var(--type-flying) 100%); }
+.pokemon.steel::before { background: linear-gradient(135deg, var(--type-steel) 0%, var(--type-ice) 100%); }
+.pokemon.fairy::before { background: linear-gradient(135deg, var(--type-fairy) 0%, var(--type-psychic) 100%); }
+
+@media (max-width: 768px) {
+    .nav {
+        justify-content: center;
+    }
+    
+    .nav-list {
+        justify-content: center;
+    }
+    
+    #listaPokemon {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 15px;
+    }
+    
+    .pokemon-imagen img {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .buscador input {
+        width: 60%;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav img {
+        height: 40px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+    
+    .buscador {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .buscador input {
+        width: 90%;
+    }
+    
+    .buscador button {
+        width: 90%;
+    }
+}
